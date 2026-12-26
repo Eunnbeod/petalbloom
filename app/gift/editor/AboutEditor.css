@@ -1,0 +1,93 @@
+.editorCard{
+
+width:100%;
+
+background:#ffffff;
+
+border-radius:24px;
+
+padding:28px;
+
+box-shadow:0 12px 35px rgba(0,0,0,.05);
+
+display:flex;
+
+flex-direction:column;
+
+gap:22px;
+
+}
+
+.editorHeader h2{
+
+margin:0;
+
+font-size:34px;
+
+font-family:"Cormorant Garamond",serif;
+
+font-weight:600;
+
+color:#6b4e5d;
+
+}
+
+.editorHeader p{
+
+margin-top:6px;
+
+font-size:15px;
+
+color:#9f8792;
+
+line-height:1.6;
+
+}
+
+.editorField{
+
+display:flex;
+
+flex-direction:column;
+
+gap:10px;
+
+}
+
+.editorField label{
+
+font-size:14px;
+
+font-weight:600;
+
+color:#6d5864;
+
+}
+
+.editorField input{
+
+width:100%;
+
+padding:15px 18px;
+
+border-radius:16px;
+
+border:1px solid #ebe7e9;
+
+background:#fffdfd;
+
+font-size:16px;
+
+transition:.25s;
+
+outline:none;
+
+}
+
+.editorField input:focus{
+
+border-color:#d8a9bb;
+
+box-shadow:0 0 0 4px rgba(216,169,187,.18);
+
+}

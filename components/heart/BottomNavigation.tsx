@@ -1,10 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import {useGift} from "@/context/GiftContext";
+import { saveGiftToStorage } from "@/lib/storage";
 
 export default function BottomNavigation() {
 
     const router = useRouter();
+
+    const {gift} = useGift();
 
     return (
 
@@ -12,7 +16,10 @@ export default function BottomNavigation() {
 
             <button
                 className="previewGiftButton"
-                onClick={() => router.push("/gift/preview")}
+                onClick={() => {
+                    saveGiftToStorage(gift);
+                    router.push("/gift/preview");
+                }}
             >
                 ✨ Preview Experience
             </button>

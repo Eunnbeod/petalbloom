@@ -1,0 +1,291 @@
+/* ===========================
+   HEART ENVELOPE
+=========================== */
+
+.envelopeScene{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    
+    background:#fffdfb;
+}
+
+/* Flowers */
+
+.envFlower1{
+    position:absolute;
+    top:80px;
+    left:-40px;
+    width:210px;
+    opacity:.7;
+}
+
+.envFlower2{
+    position:absolute;
+    bottom:60px;
+    right:-40px;
+    width:220px;
+    opacity:.7;
+}
+
+.envFlower3{
+    position:absolute;
+    left:10%;
+    bottom:100px;
+    width:110px;
+    opacity:.45;
+}
+
+.envFlower4{
+    position:absolute;
+    right:14%;
+    top:120px;
+    width:120px;
+    opacity:.45;
+}
+
+/* Envelope */
+
+.envelope{
+
+    position:absolute;
+
+    width:340px;
+
+    z-index:5;
+
+}
+
+.ribbon{
+
+    position:absolute;
+
+    width:330px;
+
+    z-index:6;
+
+    pointer-events:none;
+
+}
+
+.seal{
+
+    position:absolute;
+
+    width:82px;
+
+    cursor:pointer;
+
+    z-index:7;
+
+}
+
+.tapSeal{
+
+    position:absolute;
+
+    margin-top:310px;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:22px;
+
+    color:#8b6675;
+
+    z-index:8;
+
+}
+
+/* ===========================
+   LETTER
+=========================== */
+
+.letter{
+
+position:absolute;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+
+width:min(470px,90vw);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:20;
+
+pointer-events:none;
+
+}
+
+.letterPaper{
+
+pointer-events:auto;
+
+width:100%;
+
+background:#fffdf8;
+
+border-radius:18px;
+
+padding:55px 48px;
+
+border:1px solid rgba(220,190,200,.45);
+
+box-shadow:
+0 30px 60px rgba(0,0,0,.14),
+0 8px 18px rgba(0,0,0,.08);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+/* paper texture */
+
+.letterPaper::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    repeating-linear-gradient(
+
+        transparent,
+
+        transparent 31px,
+
+        rgba(160,130,140,.05) 32px
+
+    );
+
+    pointer-events:none;
+
+}
+
+.letterPaper h2{
+
+    position:relative;
+
+    font-family:"Great Vibes",cursive;
+
+    font-size:42px;
+
+    font-weight:400;
+
+    color:#7c5a67;
+
+    margin-bottom:28px;
+
+}
+
+.letterPaper p{
+
+    position:relative;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:22px;
+
+    line-height:2;
+
+    color:#5f4b54;
+
+}
+
+.signature{
+
+    position:relative;
+
+    margin-top:40px;
+
+    text-align:right;
+
+    font-family:"Great Vibes",cursive;
+
+    font-size:34px;
+
+    color:#936877;
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px){
+
+.envelope{
+
+    width:260px;
+
+}
+
+.ribbon{
+
+    width:255px;
+
+}
+
+.seal{
+
+    width:62px;
+
+}
+
+.tapSeal{
+
+    margin-top:240px;
+
+    font-size:18px;
+
+}
+
+.letter{
+
+    width:92vw;
+
+}
+
+.letterPaper{
+
+    padding:34px 26px;
+
+}
+
+.letterPaper h2{
+
+    font-size:34px;
+
+}
+
+.letterPaper p{
+
+    font-size:18px;
+
+    line-height:1.8;
+
+}
+
+.signature{
+
+    font-size:28px;
+
+}
+
+}

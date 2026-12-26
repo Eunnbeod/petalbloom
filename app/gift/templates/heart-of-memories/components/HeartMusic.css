@@ -1,0 +1,115 @@
+.spotifyCard{
+
+    width:360px;
+
+    background:rgba(255,255,255,.82);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,.6);
+
+    border-radius:28px;
+
+    padding:22px;
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.08),
+        inset 0 1px 0 rgba(255,255,255,.7);
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.spotifyTop{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+}
+
+.spotifyIcon{
+
+    width:64px;
+
+    height:64px;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#94846c,#94846c);
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:28px;
+
+    flex-shrink:0;
+
+    box-shadow:0 8px 20px rgba(29,185,84,.35);
+
+}
+
+.spotifyTop h3{
+
+    margin:0;
+
+    font-size:19px;
+
+    font-family:"Cormorant Garamond",serif;
+
+    color:#4f3b47;
+
+    font-weight:600;
+
+}
+
+.spotifyTop p{
+
+    margin-top:5px;
+
+    font-size:14px;
+
+    color:#8f8088;
+
+}
+
+.spotifyPlay{
+
+    border:none;
+
+    border-radius:999px;
+
+    background:#94846c;
+
+    color:white;
+
+    padding:12px 18px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.spotifyPlay:hover{
+
+    transform:translateY(-2px);
+
+    background:#94846c;
+
+}

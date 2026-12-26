@@ -2,41 +2,45 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useGiftEditor } from "@/app/gift/context/GiftEditorContext";
 
 
 const templates = [
 
   {
-    id:1,
+    id:"heart-of-memories",
     title:"Heart of Memories",
     category:"Love",
     premium:true,
-    available:false,
+    available:true,
     image:"/templates/heart.jpg",
     description:"Open heartfelt letters before discovering your bouquet.",
-    preview : "/gift/heart_of_memories"
+    preview:"/gift/templates/heart-of-memories",
+    editor:"/gift/edit",
   },
 
   {
-    id:2,
+    id:"free",
     title:"Simple Bouquet",
     category:"Free",
     premium:false,
     available:true,
     image:"/templates/free.jpg",
     description:"A simple free digital bouquet.",
-    preview : "/gift/preview"
+    preview:"/gift/preview",
+    editor:"/create/free",
   },
 
   {
-    id:3,
+    id:"orbit-of-memories",
     title:"Orbit of Memories",
     category:"Love",
     premium:true,
     available:false,
     image:"/templates/orbit.jpg",
     description:"Memories revolve beautifully before blooming.",
-    preview : "/gift/orbit_of_memories"
+    preview:"",
+    editor:"/gift/edit",
   }
 
 ];
@@ -48,6 +52,8 @@ export default function TemplatesPage(){
     const [search,setSearch]=useState("");
 
     const [category, setCategory] = useState("All");
+
+    const { gift, setGift } = useGiftEditor();
 
     const filteredTemplates = templates.filter((template) => {
 
@@ -135,7 +141,7 @@ export default function TemplatesPage(){
 
                         <div className="templateButtons">
 
-                            {template.available && (
+                            {template.available && template.preview && (
                                 <button
                                     className="previewButton"
                                     onClick={() => router.push(template.preview)}
@@ -148,15 +154,27 @@ export default function TemplatesPage(){
                                 className="useButton"
                                  disabled={!template.available}
                                  onClick={() => {
-                                    
-                                    if (template.title === "Simple Bouquet") {
-                                        router.push("/create/free")
+
+                                    if (!template.available) return;
+
+                                    if (template.id === "free") {
+
+                                        router.push("/create/free");
+
+                                        return;
+
                                     }
-                                    if (template.title === "Heart of Memories") {
-                                        router.push("/create/heart-of-memories")
-                                    }
-                                 
-                                    
+
+                                    setGift({
+
+                                        ...gift,
+
+                                        template: template.id,
+
+                                    });
+
+                                    router.push(template.editor);
+
                                 }}
                             >
                                 {template.available

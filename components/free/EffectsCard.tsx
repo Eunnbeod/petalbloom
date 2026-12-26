@@ -1,40 +1,40 @@
 "use client";
 
-import { useGift } from "@/context/GiftContext";
+import { useState } from "react";
 
 const effects = [
 
   {
-    id:"sparkles",
-    icon:"✨",
-    title:"Sparkles",
+    id: "sparkles",
+    icon: "✨",
+    title: "Sparkles",
   },
 
   {
-    id:"hearts",
-    icon:"💖",
-    title:"Hearts",
+    id: "hearts",
+    icon: "💖",
+    title: "Hearts",
   },
 
   {
-    id:"flowers",
-    icon:"🌸",
-    title:"Flowers",
+    id: "flowers",
+    icon: "🌸",
+    title: "Flowers",
   },
 
   {
-    id:"stars",
-    icon:"⭐",
-    title:"Stars",
+    id: "stars",
+    icon: "⭐",
+    title: "Stars",
   },
 
 ];
 
-export default function EffectsCard(){
+export default function EffectsCard() {
 
-  const { gift, setGift } = useGift();
+  const [selectedEffect, setSelectedEffect] = useState("sparkles");
 
-  return(
+  return (
 
     <div className="customCard">
 
@@ -48,25 +48,21 @@ export default function EffectsCard(){
 
       <div className="effectsGrid">
 
-        {effects.map((effect)=>(
+        {effects.map((effect) => (
 
           <button
 
             key={effect.id}
 
             className={`effectButton ${
-              gift.effect===effect.id ? "activeEffect" : ""
+              selectedEffect === effect.id
+                ? "activeEffect"
+                : ""
             }`}
 
-            onClick={()=>
+            onClick={() =>
 
-              setGift({
-
-                ...gift,
-
-                effect:effect.id,
-
-              })
+              setSelectedEffect(effect.id)
 
             }
 

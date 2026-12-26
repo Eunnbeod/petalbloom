@@ -1,0 +1,379 @@
+/* ===========================================
+   HEART OF MEMORIES
+   HeartHeart.css
+=========================================== */
+
+.hh-scene{
+
+    position:relative;
+
+    width:100%;
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    padding:100px 20px;
+
+    background:#fffdfb;
+
+}
+
+/* ===========================
+      FLOWERS
+=========================== */
+
+.hh-flower{
+
+    position:absolute;
+
+    pointer-events:none;
+
+}
+
+.hh-flower1{
+
+    width:220px;
+
+    left:-40px;
+
+    top:80px;
+
+    opacity:.65;
+
+}
+
+.hh-flower2{
+
+    width:220px;
+
+    right:-40px;
+
+    bottom:80px;
+
+    opacity:.65;
+
+}
+
+.hh-flower3{
+
+    width:110px;
+
+    left:12%;
+
+    bottom:120px;
+
+    opacity:.45;
+
+}
+
+.hh-flower4{
+
+    width:110px;
+
+    right:15%;
+
+    top:140px;
+
+    opacity:.45;
+
+}
+
+/* ===========================
+        TITLE
+=========================== */
+
+.hh-title{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:48px;
+
+    color:#6f555f;
+
+    margin-bottom:50px;
+
+    text-align:center;
+
+}
+
+/* ===========================
+       CENTER
+=========================== */
+
+.hh-center{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+/* ===========================
+       HEART
+=========================== */
+
+.hh-heart{
+
+    width:250px;
+
+    cursor:pointer;
+
+    user-select:none;
+
+    filter:
+
+    drop-shadow(0 0 12px rgba(255,180,210,.45))
+
+    drop-shadow(0 0 30px rgba(255,180,210,.30));
+
+    transition:.35s;
+
+}
+
+.hh-heart:hover{
+
+    filter:
+
+    drop-shadow(0 0 20px rgba(255,190,220,.65))
+
+    drop-shadow(0 0 50px rgba(255,190,220,.45));
+
+}
+
+.hh-tap{
+
+    margin-top:26px;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:22px;
+
+    color:#8a6672;
+
+}
+
+/* ===========================================
+   HEART OF MEMORIES
+   HeartHeart.css
+=========================================== */
+
+.hh-scene{
+
+    position:relative;
+
+    width:100%;
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    padding:100px 20px;
+
+}
+
+/* ===========================
+      FLOWERS
+=========================== */
+
+.hh-flower{
+
+    position:absolute;
+
+    pointer-events:none;
+
+}
+
+.hh-flower1{
+
+    width:220px;
+
+    left:-40px;
+
+    top:80px;
+
+    opacity:.65;
+
+}
+
+.hh-flower2{
+
+    width:220px;
+
+    right:-40px;
+
+    bottom:80px;
+
+    opacity:.65;
+
+}
+
+.hh-flower3{
+
+    width:110px;
+
+    left:12%;
+
+    bottom:120px;
+
+    opacity:.45;
+
+}
+
+.hh-flower4{
+
+    width:110px;
+
+    right:15%;
+
+    top:140px;
+
+    opacity:.45;
+
+}
+
+/* ===========================
+        TITLE
+=========================== */
+
+.hh-title{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:48px;
+
+    color:#6f555f;
+
+    margin-bottom:50px;
+
+    text-align:center;
+
+}
+
+/* ===========================
+       CENTER
+=========================== */
+
+.hh-center{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+/* ===========================
+       HEART
+=========================== */
+
+.hh-heart{
+
+    width:250px;
+
+    cursor:pointer;
+
+    user-select:none;
+
+    filter:
+
+    drop-shadow(0 0 12px rgba(255,180,210,.45))
+
+    drop-shadow(0 0 30px rgba(255,180,210,.30));
+
+    transition:.35s;
+
+}
+
+.hh-heart:hover{
+
+    filter:
+
+    drop-shadow(0 0 20px rgba(255,190,220,.65))
+
+    drop-shadow(0 0 50px rgba(255,190,220,.45));
+
+}
+
+.hh-tap{
+
+    margin-top:26px;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:22px;
+
+    color:#8a6672;
+
+}
+
+.hh-message{
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+justify-content:center;
+
+margin-top:60px;
+
+gap:26px;
+
+text-align:center;
+
+}
+
+.hh-line{
+
+font-family:"Cormorant Garamond",serif;
+
+font-size:34px;
+
+font-weight:500;
+
+font-style:italic;
+
+line-height:1.7;
+
+letter-spacing:.4px;
+
+color:#745963;
+
+max-width:720px;
+
+text-align:center;
+
+text-shadow:
+
+0 2px 18px rgba(255,255,255,.8);
+
+}

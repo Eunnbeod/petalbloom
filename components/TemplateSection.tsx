@@ -1,9 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { templates } from "@/app/gift/templates/templates";
+import { useGiftEditor } from "@/app/gift/context/GiftEditorContext";
 
 export default function TemplateSection() {
   const router = useRouter();
+  
+  const { gift, setGift } = useGiftEditor();
+
   return (
     <section className="templateSection">
 
@@ -20,7 +25,7 @@ export default function TemplateSection() {
           onClick={() => router.push("/create/free")}
         >
 
-          <img src="/templates/free.jpg" alt="Heart of Memories" />
+          <img src="/templates/free.jpg" alt="Free Templates" />
 
           <span className="premiumBadge">FREE</span>
 
@@ -36,37 +41,63 @@ export default function TemplateSection() {
 
         </div>
 
-        <div className="templateCard">
+        {templates
+          .filter((item) => item.id !== "free")
+          .slice(0, 2)
+          .map((item) => (
 
-          <img src="/templates/mystery.jpg" alt="Mystery Gift Box" />
+            <div
+              key={item.id}
+              className="templateCard"
+              onClick={() => {
 
-          <span className="comingSoonBadge">
-            Coming Soon
-          </span>
+                if (item.comingSoon) return;
 
-          <h3>Mystery Gift Box</h3>
+                setGift({
 
-          <p>
-            Unlock surprises one by one until the final bouquet appears.
-          </p>
+                  ...gift,
 
-        </div>
+                  template: item.id,
 
-        <div className="templateCard">
+                });
 
-          <img src="/templates/orbit.jpg" alt="Orbit of Memories" />
+                router.push("/gift/edit");
 
-          <span className="comingSoonBadge">
-            Coming Soon
-          </span>
+              }}
+            >
 
-          <h3>Orbit of Memories</h3>
+              <img
+                src={item.thumbnail}
+                alt={item.name}
+              />
 
-          <p>
-            Memories revolve beautifully before blooming into flowers.
-          </p>
+              {item.comingSoon && (
 
-        </div>
+                <span className="comingSoonBadge">
+
+                  Coming Soon
+
+                </span>
+
+              )}
+
+              <h3>{item.name}</h3>
+
+              <p>{item.description}</p>
+
+              {!item.comingSoon && (
+
+                <button className="useTemplateBtn">
+
+                  Use Template →
+
+                </button>
+
+              )}
+
+            </div>
+
+        ))}
 
       </div>
 

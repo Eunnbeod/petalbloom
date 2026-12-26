@@ -1,0 +1,617 @@
+.flowerCurtain{
+
+    position:fixed;
+
+    inset:-25%;
+
+    overflow:hidden;
+
+    background:#fffdfb;
+
+    z-index:99999;
+
+}
+
+.flowerCluster{
+
+    position:absolute;
+
+    pointer-events:none;
+
+    user-select:none;
+
+    will-change:transform;
+
+}
+
+.curtainFlower:nth-child(1){animation-delay:.02s;}
+.curtainFlower:nth-child(2){animation-delay:.05s;}
+.curtainFlower:nth-child(3){animation-delay:.08s;}
+.curtainFlower:nth-child(4){animation-delay:.11s;}
+.curtainFlower:nth-child(5){animation-delay:.14s;}
+.curtainFlower:nth-child(6){animation-delay:.17s;}
+
+@keyframes bloom{
+
+0%{
+
+opacity:0;
+
+transform:scale(.2) rotate(-20deg);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+
+.loadingScene{
+
+    position:fixed;
+    inset:0;
+
+    background:#fffdfb;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:99999;
+
+}
+
+.loadingLogo{
+
+    position:relative;
+
+    width:240px;
+    height:240px;
+
+}
+
+
+.mainFlower{
+
+    position:absolute;
+
+    width:95px;
+
+    left:50%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    z-index:2;
+
+}
+
+.loadingFrame{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:contain;
+
+}
+
+.loadingScene h1{
+
+    margin-top:26px;
+
+    font-size:44px;
+
+    font-family:"Cormorant Garamond",serif;
+
+    color:#8e6c75;
+
+}
+
+.loadingScene p{
+
+    margin-top:10px;
+
+    color:#9b8c90;
+
+    letter-spacing:1px;
+
+}
+
+.passcodeScene{
+
+    position:fixed;
+    inset:0;
+
+    background:#fffdfb;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:99999;
+
+}
+
+.passcodeCard{
+
+    width:min(420px,90vw);
+
+    background:white;
+
+    border-radius:28px;
+
+    padding:40px;
+
+    text-align:center;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.08);
+
+}
+
+.lockIcon{
+
+    font-size:42px;
+
+    margin-bottom:18px;
+
+}
+
+.passcodeCard h1{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:38px;
+
+    color:#8d6671;
+
+}
+
+.passcodeCard p{
+
+    margin:12px 0 28px;
+
+    color:#888;
+
+}
+
+.passcodeCard input{
+
+    width:100%;
+
+    padding:15px;
+
+    border-radius:14px;
+
+    border:1px solid #eee;
+
+    outline:none;
+
+    margin-bottom:14px;
+
+}
+
+.passcodeCard button{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#d79aa8;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.passcodeCard button:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.passcodeError{
+
+    display:block;
+
+    color:#d9534f;
+
+    margin-bottom:12px;
+
+    font-size:14px;
+
+}
+
+.pinDots{
+
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    margin:28px 0;
+
+}
+
+.pinDot{
+
+    width:14px;
+    height:14px;
+
+    border-radius:50%;
+
+    background:#e6d9dc;
+
+    transition:.25s;
+
+}
+
+.pinDot.active{
+
+    background:#d79aa8;
+    transform:scale(1.15);
+
+}
+
+.pinPad{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,70px);
+
+    justify-content:center;
+
+    gap:14px;
+
+    margin-top:20px;
+
+}
+
+.pinPad button{
+
+    width:70px;
+    height:70px;
+
+    border:none;
+
+    border-radius:50%;
+
+    color:#5b4a4f;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.2s;
+
+}
+
+.pinPad button:hover{
+
+    transform:translateY(-3px);
+
+    background:#fff6f8;
+
+}
+
+.introScene{
+
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#fffdfb;
+
+    z-index:99999;
+
+}
+
+.introCard{
+
+    width:min(470px,90vw);
+
+    text-align:center;
+
+}
+
+.introBadge{
+
+    display:inline-block;
+
+    padding:8px 18px;
+
+    border-radius:999px;
+
+    background:#f9edf0;
+
+    color:#b97a89;
+
+    font-size:14px;
+
+}
+
+.introCard h1{
+
+    margin-top:25px;
+
+    font-size:50px;
+
+    line-height:1.1;
+
+    font-family:"Cormorant Garamond",serif;
+
+    color:#8d6671;
+
+}
+
+.introCard p{
+
+    margin-top:18px;
+
+    color:#888;
+
+    line-height:1.7;
+
+}
+
+.introNames{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:45px;
+
+    text-align:left;
+
+}
+
+.introNames small{
+
+    color:#b7a7ab;
+
+}
+
+.introNames h3{
+
+    margin-top:6px;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:32px;
+
+    color:#8d6671;
+
+}
+
+.introCard button{
+
+    margin-top:45px;
+
+    width:100%;
+
+    height:58px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#d79aa8;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.introCard button:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.giftOpeningScene{
+
+    position:fixed;
+    inset:0;
+
+    background:#fffdfb;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    z-index:99999;
+
+}
+
+.giftBox{
+
+    width:260px;
+
+    cursor:pointer;
+
+    z-index:5;
+
+}
+
+.tapGift{
+
+    margin-top:30px;
+
+    color:#b88795;
+
+    font-size:16px;
+
+    letter-spacing:2px;
+
+}
+
+.giftGlow{
+
+    position:absolute;
+
+    width:220px;
+    height:220px;
+
+    border-radius:50%;
+
+    background:radial-gradient(circle,
+    rgba(255,247,235,.98) 0%,
+    rgba(255,232,212,.55) 40%,
+    transparent 75%);
+
+    filter:blur(18px);
+
+    z-index:3;
+
+}
+
+.giftParticle{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    pointer-events:none;
+
+    z-index:8;
+
+    will-change:transform;
+
+}
+
+.giftFlash{
+
+    position:absolute;
+
+    inset:0;
+
+    background:white;
+
+    pointer-events:none;
+
+    z-index:15;
+
+}
+
+.giftParticle{
+
+    position:absolute;
+
+    left:50%;
+    top:52%;
+
+    transform:translate(-50%,-50%);
+
+    pointer-events:none;
+
+    z-index:9;
+
+}
+
+.giftFlash{
+
+    position:absolute;
+
+    inset:0;
+
+    background:white;
+
+    pointer-events:none;
+
+    z-index:15;
+
+}
+
+.giftGlow{
+
+    position:absolute;
+
+    width:240px;
+
+    height:240px;
+
+    border-radius:50%;
+
+    background:radial-gradient(circle,
+    rgba(255,248,240,.95)0%,
+    rgba(255,236,220,.55)40%,
+    transparent 100%);
+
+    filter:blur(20px);
+
+    z-index:3;
+
+}
+
+.magicSparkle{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+    0 0 10px #fff,
+    0 0 25px #ffe5b5,
+    0 0 45px #fff4d8;
+
+    pointer-events:none;
+
+    z-index:12;
+
+}
+
+.finalBloom{
+
+    position:absolute;
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    background:white;
+
+    filter:blur(40px);
+
+    pointer-events:none;
+
+    z-index:999;
+
+}

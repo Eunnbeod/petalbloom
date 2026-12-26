@@ -1,0 +1,27 @@
+.editorPage{
+
+    min-height:100vh;
+
+    padding:60px 24px;
+
+    background:#fff8f9;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+.editorContainer{
+
+    width:100%;
+
+    max-width:760px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:24px;
+
+}

@@ -18,6 +18,7 @@ const defaultGift = {
   receiver: "",
   sender: "",
   bouquet: 1,
+  effect : "sparkles",
   messageTitle: "",
   message: "",
   journal: "closed",
