@@ -165,14 +165,18 @@ export async function POST(request: Request) {
 
     const requestTarget = "/checkout/v1/payment";
 
+    const baseUrl = new URL(request.url).origin;
+
     const requestBody = JSON.stringify({
-      order: {
+    order: {
         amount: total,
         invoice_number: orderId,
-      },
-      payment: {
+        callback_url: `${baseUrl}/pay/complete?orderId=${encodeURIComponent(orderId)}`,
+        auto_redirect: true,
+    },
+    payment: {
         payment_due_date: 60,
-      },
+    },
     });
 
     const digest = createHash("sha256")
