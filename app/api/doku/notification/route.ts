@@ -6,7 +6,11 @@ import {
   timingSafeEqual,
   randomUUID,
 } from "crypto";
+
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { sendPetalBloomEmail } from "@/lib/sendPetalBloomEmail";
+
+export const dynamic = "force-dynamic";
 
 const REQUEST_TARGET = "/api/doku/notification";
 
@@ -100,7 +104,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // Verify that the notification really comes from DOKU
+    // 1. Verify DOKU signature
     const isValid = verifySignature(
       rawBody,
       request.headers,
@@ -131,15 +135,13 @@ export async function POST(request: Request) {
       );
     }
 
-    // Checkout may send FAILED while the buyer
-    // is still allowed to choose another payment method.
     if (transactionStatus !== "SUCCESS") {
       return NextResponse.json({
         message: "Notification acknowledged",
       });
     }
 
-    // Find the original order
+    // 2. Find original order
     const { data: order, error: orderError } =
       await supabaseAdmin
         .from("premium_orders")
@@ -147,9 +149,7 @@ export async function POST(request: Request) {
         .eq("id", invoiceNumber)
         .maybeSingle();
 
-    if (orderError) {
-      throw orderError;
-    }
+    if (orderError) throw orderError;
 
     if (!order) {
       return NextResponse.json(
@@ -158,7 +158,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // Check that the paid amount matches our order
+    // 3. Validate payment amount
     if (Number(order.total) !== amount) {
       console.error("Payment amount mismatch:", invoiceNumber);
 
@@ -172,7 +172,7 @@ export async function POST(request: Request) {
       throw new Error("Order gift data is missing");
     }
 
-    // Mark the order as paid only once
+    // 4. Mark order as paid only once
     let paidAt = order.paid_at
       ? new Date(order.paid_at)
       : new Date();
@@ -198,14 +198,11 @@ export async function POST(request: Request) {
           .select("paid_at")
           .maybeSingle();
 
-      if (updateError) {
-        throw updateError;
-      }
+      if (updateError) throw updateError;
 
       if (updatedOrder?.paid_at) {
         paidAt = new Date(updatedOrder.paid_at);
       } else {
-        // Another notification may have processed this order.
         const { data: latestOrder, error: latestError } =
           await supabaseAdmin
             .from("premium_orders")
@@ -226,8 +223,7 @@ export async function POST(request: Request) {
       }
     }
 
-    // Check whether the gift has already been created.
-    // This makes repeated notifications safe.
+    // 5. Check whether gift already exists
     const { data: existingGift, error: giftLookupError } =
       await supabaseAdmin
         .from("premium_gifts")
@@ -235,12 +231,12 @@ export async function POST(request: Request) {
         .eq("order_id", invoiceNumber)
         .maybeSingle();
 
-    if (giftLookupError) {
-      throw giftLookupError;
-    }
+    if (giftLookupError) throw giftLookupError;
 
+    // 6. Create gift if it does not exist
     if (!existingGift) {
       const giftToken = randomUUID();
+
       const expiresAt = calculateGiftExpiry(
         paidAt,
         order.duration
@@ -260,8 +256,7 @@ export async function POST(request: Request) {
           });
 
       if (giftInsertError) {
-        // A retry can complete gift creation if this fails.
-        // A duplicate order_id is safe to check again.
+        // A concurrent notification may have created it.
         const { data: giftAfterInsert, error: retryError } =
           await supabaseAdmin
             .from("premium_gifts")
@@ -273,6 +268,158 @@ export async function POST(request: Request) {
           throw giftInsertError;
         }
       }
+    }
+
+    // 7. Fetch the actual gift token
+    const { data: gift, error: finalGiftError } =
+      await supabaseAdmin
+        .from("premium_gifts")
+        .select("id, gift_token, gift_data")
+        .eq("order_id", invoiceNumber)
+        .single();
+
+    if (finalGiftError || !gift) {
+      throw finalGiftError || new Error("Gift not found");
+    }
+
+    // 8. Prepare delivery record.
+    // Unique order_id prevents duplicate delivery records.
+    const { error: deliveryInsertError } =
+      await supabaseAdmin
+        .from("premium_deliveries")
+        .upsert(
+          {
+            order_id: invoiceNumber,
+            email_status: "pending",
+            updated_at: new Date().toISOString(),
+          },
+          {
+            onConflict: "order_id",
+            ignoreDuplicates: true,
+          }
+        );
+
+    if (deliveryInsertError) {
+      throw deliveryInsertError;
+    }
+
+    // 9. Read buyer email
+    const buyer = order.buyer as {
+      email?: string;
+    } | null;
+
+    const recipientEmail =
+      typeof buyer?.email === "string"
+        ? buyer.email.trim()
+        : "";
+
+    if (
+      !recipientEmail ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail)
+    ) {
+      await supabaseAdmin
+        .from("premium_deliveries")
+        .update({
+          email_status: "failed",
+          email_error: "Buyer email is missing or invalid.",
+          updated_at: new Date().toISOString(),
+        })
+        .eq("order_id", invoiceNumber);
+
+      return NextResponse.json({
+        message: "Payment processed, but buyer email is invalid.",
+      });
+    }
+
+    // 10. Claim delivery.
+    // Only pending or failed records can be claimed.
+    // This prevents concurrent duplicate email sends.
+    const { data: claimedDelivery, error: claimError } =
+      await supabaseAdmin
+        .from("premium_deliveries")
+        .update({
+          email_status: "sending",
+          email_error: null,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("order_id", invoiceNumber)
+        .in("email_status", ["pending", "failed"])
+        .select("order_id")
+        .maybeSingle();
+
+    if (claimError) throw claimError;
+
+    // Already sent, or another notification is sending it.
+    if (!claimedDelivery) {
+      return NextResponse.json({
+        message: "Payment processed. Email already handled.",
+      });
+    }
+
+    // 11. Build the real gift URL
+    const giftLink =
+      `https://petalbloom.vercel.app/gift/open/${gift.gift_token}`;
+
+    const giftData = gift.gift_data as {
+      receiverName?: string;
+      receiver_name?: string;
+    } | null;
+
+    const receiverName =
+      giftData?.receiverName ||
+      giftData?.receiver_name ||
+      "there";
+
+    // 12. Send email.
+    // Email failure must not undo a successful payment.
+    try {
+      await sendPetalBloomEmail({
+        to: recipientEmail,
+        receiverName,
+        giftLink,
+        qrColor:
+          typeof order.qr_color === "string"
+            ? order.qr_color
+            : "#EC6F9D",
+      });
+
+      const { error: sentUpdateError } =
+        await supabaseAdmin
+          .from("premium_deliveries")
+          .update({
+            email_status: "sent",
+            email_sent_at: new Date().toISOString(),
+            email_error: null,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("order_id", invoiceNumber);
+
+      if (sentUpdateError) {
+        // The email may already have been sent.
+        // Keep the sending status rather than automatically
+        // retrying and risking a duplicate email.
+        console.error(
+          "Email sent, but delivery status update failed:",
+          sentUpdateError
+        );
+      }
+    } catch (emailError) {
+      console.error(
+        "Gift email delivery failed:",
+        emailError
+      );
+
+      await supabaseAdmin
+        .from("premium_deliveries")
+        .update({
+          email_status: "failed",
+          email_error:
+            emailError instanceof Error
+              ? emailError.message.slice(0, 1000)
+              : "Unknown email delivery error",
+          updated_at: new Date().toISOString(),
+        })
+        .eq("order_id", invoiceNumber);
     }
 
     return NextResponse.json({
