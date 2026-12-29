@@ -370,6 +370,12 @@ export async function POST(request: Request) {
       giftData?.receiver_name ||
       "there";
 
+    console.log("QR EMAIL CONFIG:", {
+      orderId: invoiceNumber,
+      qrStyle: order.qr_style,
+      qrColor: order.qr_color,
+    });
+
     // 12. Send email.
     // Email failure must not undo a successful payment.
     try {
@@ -377,6 +383,8 @@ export async function POST(request: Request) {
         to: recipientEmail,
         receiverName,
         giftLink,
+        qrStyle:
+          order.qr_style === "heart" ? "heart" : "classic",
         qrColor:
           typeof order.qr_color === "string"
             ? order.qr_color

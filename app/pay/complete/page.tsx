@@ -76,36 +76,87 @@ function CompleteContent() {
     };
   }, [orderId]);
 
-    function downloadQRCode() {
-    const svg = document.querySelector(
-        ".completeQrCard svg"
-    ) as SVGSVGElement | null;
 
-    if (!svg) {
-        alert("QR Code belum siap.");
-        return;
-    }
+async function downloadQRCode() {
+  const svg = document.querySelector(
+    ".completeQrCard svg"
+  ) as SVGSVGElement | null;
 
+  if (!svg) {
+    alert("QR Code belum siap.");
+    return;
+  }
+
+  try {
     const serializer = new XMLSerializer();
-    const svgData = serializer.serializeToString(svg);
+    let svgData = serializer.serializeToString(svg);
 
-    const blob = new Blob(
-        [svgData],
-        { type: "image/svg+xml;charset=utf-8" }
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `PetalBloom-QR-${qrStyle}.svg`;
-
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    URL.revokeObjectURL(url);
+    if (!svgData.includes("xmlns=")) {
+      svgData = svgData.replace(
+        "<svg",
+        '<svg xmlns="http://www.w3.org/2000/svg"'
+      );
     }
+
+    const svgBlob = new Blob([svgData], {
+      type: "image/svg+xml;charset=utf-8",
+    });
+
+    const svgUrl = URL.createObjectURL(svgBlob);
+    const image = new Image();
+
+    image.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200;
+      canvas.height = 1200;
+
+      const context = canvas.getContext("2d");
+
+      if (!context) {
+        URL.revokeObjectURL(svgUrl);
+        alert("Gagal membuat gambar QR.");
+        return;
+      }
+
+      context.fillStyle = "#FFFFFF";
+      context.fillRect(0, 0, 1200, 1200);
+
+      context.drawImage(image, 0, 0, 1200, 1200);
+
+      canvas.toBlob((blob) => {
+        URL.revokeObjectURL(svgUrl);
+
+        if (!blob) {
+          alert("Gagal mengunduh QR Code.");
+          return;
+        }
+
+        const pngUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = pngUrl;
+        link.download = `PetalBloom-QR-${qrStyle}.png`;
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        URL.revokeObjectURL(pngUrl);
+      }, "image/png");
+    };
+
+    image.onerror = () => {
+      URL.revokeObjectURL(svgUrl);
+      alert("Gagal memproses QR Code.");
+    };
+
+    image.src = svgUrl;
+  } catch (error) {
+    console.error("QR download error:", error);
+    alert("Gagal mengunduh QR Code.");
+  }
+}
+
 
   function sendViaWhatsApp() {
     const message =
@@ -214,6 +265,27 @@ function CompleteContent() {
                     Download QR Code
                 </button>
             </div>
+
+                        <div
+              style={{
+                marginTop: "20px",
+                padding: "14px 16px",
+                background: "#fff0f6",
+                border: "1px solid #f7d3e2",
+                borderRadius: "12px",
+                color: "#9d5875",
+                fontSize: "13px",
+                lineHeight: "1.6",
+                textAlign: "left",
+              }}
+            >
+              <div style={{ fontWeight: "700", marginBottom: "4px" }}>
+                📩 Check Your Email!
+              </div>
+              Your gift and QR Code have also been sent to your email.
+              Please check your Inbox or Spam folder.
+            </div>
+
             <button
               onClick={sendViaWhatsApp}
               style={{

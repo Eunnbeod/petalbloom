@@ -714,3 +714,10 @@ color:#8d7d87;
 
     display: block;
 }
+
+.heartQRCode svg {
+    width: 230px;
+    height: 230px;
+    display: block;
+    overflow: visible;
+}

@@ -24,6 +24,7 @@ export async function POST() {
       to: senderEmail,
       receiverName: "PetalBloom Test",
       giftLink: "https://petalbloom.vercel.app",
+      qrStyle: "classic",
       qrColor: "#EC6F9D",
     });
 

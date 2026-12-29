@@ -5,12 +5,15 @@ import { google } from "googleapis";
 import QRCode from "qrcode";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { decryptGmailToken } from "@/lib/gmailTokenEncryption";
+import sharp from "sharp";
+import { generateHeartQR } from "@/lib/heartQrRenderer";
 
 type SendPetalBloomEmailParams = {
   to: string;
   receiverName: string;
   giftLink: string;
   qrColor: string;
+  qrStyle: "classic" | "heart";
 };
 
 function escapeHtml(value: string) {
@@ -31,6 +34,7 @@ export async function sendPetalBloomEmail({
   receiverName,
   giftLink,
   qrColor,
+  qrStyle,
 }: SendPetalBloomEmailParams) {
   try {
     const senderEmail = process.env.GMAIL_SENDER_EMAIL;
@@ -77,7 +81,20 @@ export async function sendPetalBloomEmail({
       auth: oauth2Client,
     });
 
-    const qrBuffer = await QRCode.toBuffer(giftLink, {
+const qrSvg =
+  qrStyle === "heart"
+    ? await generateHeartQR({
+        value: giftLink,
+        color: qrColor,
+        background: "#FFFFFF",
+      })
+    : null;
+
+const qrBuffer = qrSvg
+  ? await sharp(Buffer.from(qrSvg))
+      .png()
+      .toBuffer()
+  : await QRCode.toBuffer(giftLink, {
       type: "png",
       width: 600,
       margin: 3,
@@ -88,6 +105,12 @@ export async function sendPetalBloomEmail({
           : "#EC6F9D",
         light: "#FFFFFF",
       },
+    });
+
+      console.log("EMAIL QR RESULT:", {
+      qrStyle,
+      qrColor,
+      imageFormat: await sharp(qrBuffer).metadata(),
     });
 
     const safeName = escapeHtml(receiverName || "there");
