@@ -126,7 +126,7 @@ export default function HeartMusic({
 
                         onClick={() => {
 
-                            if(gift.spotify.link){
+                            if(currentGift.spotify.link){
 
                                 window.open(currentGift.spotify.link,"_blank");
 

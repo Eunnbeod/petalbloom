@@ -160,6 +160,8 @@ export function GiftEditorProvider({
 
     const [gift, setGift] = useState<GiftData>(defaultGift);
 
+    const [isLoaded, setIsLoaded] = useState(false);
+
     useEffect(() => {
 
     const saved = localStorage.getItem(STORAGE_KEY);

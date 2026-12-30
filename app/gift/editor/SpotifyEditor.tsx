@@ -78,44 +78,17 @@ export default function SpotifyEditor(){
             />
 
             <TextInput
-
                 label="Artist"
-
                 placeholder="Stephen Sanchez"
-
                 value={gift.spotify.artist}
-
                 onChange={(v) => {
-
-                    let embedLink = v.trim();
-
-                    if (
-                        embedLink.includes("open.spotify.com/track/")
-                    ) {
-
-                        const id = embedLink
-                            .split("/track/")[1]
-                            ?.split("?")[0];
-
-                        embedLink =
-                            `https://open.spotify.com/embed/track/${id}`;
-
-                    }
-
                     setGift({
-
                         ...gift,
-
-                        spotify:{
-
+                        spotify: {
                             ...gift.spotify,
-
-                            link:embedLink,
-
-                        }
-
+                            artist: v,
+                        },
                     });
-
                 }}
             />
 
