@@ -198,7 +198,7 @@ export async function POST(request: Request) {
         .digest("base64");
 
     const dokuResponse = await fetch(
-      `https://api-sandbox.doku.com${requestTarget}`,
+      `https://api.doku.com${requestTarget}`,
       {
         method: "POST",
         headers: {

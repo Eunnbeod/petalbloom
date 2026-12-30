@@ -358,7 +358,7 @@ export async function POST(request: Request) {
 
     // 11. Build the real gift URL
     const giftLink =
-      `https://petalbloom.vercel.app/gift/open/${gift.gift_token}`;
+      `https://www.petalbloom.biz.id/gift/open/${gift.gift_token}`;
 
     const giftData = gift.gift_data as {
       receiverName?: string;
