@@ -19,7 +19,7 @@ export const templates: TemplateData[] = [
   {
     id: "heart-of-memories",
     name: "Heart of Memories",
-    description: "A romantic bouquet filled with memories.",
+    description: "A romantic bouquet filled with memories, gathered from timeless feelings.",
     thumbnail: "/templates/heart-of-memories/cover.png",
     category: "Love",
     comingSoon: false,

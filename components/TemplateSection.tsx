@@ -81,11 +81,24 @@ export default function TemplateSection() {
 
               )}
 
+              {!item.comingSoon && (
+
+                <span className="comingSoonBadge">
+
+                  Premium
+
+                </span>
+
+              )}
+
               <h3>{item.name}</h3>
 
               <p>{item.description}</p>
 
               {!item.comingSoon && (
+
+                
+                
 
                 <button className="useTemplateBtn">
 

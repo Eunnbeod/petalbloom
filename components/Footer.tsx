@@ -83,7 +83,7 @@ export default function Footer() {
               Privacy Policy
             </a>
 
-            <a href="">
+            <a href="/terms">
               Terms of Service
             </a>
 

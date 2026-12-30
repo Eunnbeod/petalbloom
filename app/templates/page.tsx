@@ -179,7 +179,7 @@ export default function TemplatesPage(){
                             >
                                 {template.available
                                     ? "Use Template"
-                                    : "Coming Soon"}
+                                    : "Premium"}
                             </button>
 
                         </div>
